@@ -1,21 +1,7 @@
-from ipwhois import IPWhois
+"""
+Backward compatibility wrapper for ASN lookup module.
+"""
 
+from brave_trace.lookups.asn import lookup_asn
 
-def lookup_asn(ip: str):
-    """
-    Lookup ASN and Organization using RDAP.
-    Returns:
-        (asn, organization)
-    """
-
-    try:
-        result = IPWhois(ip).lookup_rdap(depth=1)
-
-        asn = result.get("asn")
-        organization = result.get("asn_description")
-
-        return asn, organization
-
-    except Exception as e:
-        print(f"[ASN ERROR] {ip}: {e}")
-        return None, None
+__all__ = ["lookup_asn"]

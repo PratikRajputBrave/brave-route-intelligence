@@ -1,31 +1,18 @@
-import requests
+"""
+Backward compatibility wrapper for Geo lookup module.
+"""
+
+from typing import Optional, Tuple
+from brave_trace.lookups.geo import lookup_geo as _geo_full
 
 
-def lookup_geo(ip: str):
+def lookup_geo(ip: str) -> Tuple[Optional[str], Optional[str], Optional[str], Optional[float], Optional[float], Optional[str]]:
     """
-    Lookup geographical information using ip-api.com
-    Returns:
-        country, city, isp, latitude, longitude, timezone
+    Lookup geographic information returning legacy 6-element tuple:
+    (country, city, isp, latitude, longitude, timezone)
     """
+    country, country_code, city, isp, lat, lon, tz = _geo_full(ip)
+    return country, city, isp, lat, lon, tz
 
-    try:
-        url = f"http://ip-api.com/json/{ip}"
 
-        response = requests.get(url, timeout=5)
-        data = response.json()
-
-        if data["status"] != "success":
-            return None, None, None, None, None, None
-
-        return (
-            data.get("country"),
-            data.get("city"),
-            data.get("isp"),
-            data.get("lat"),
-            data.get("lon"),
-            data.get("timezone"),
-        )
-
-    except Exception as e:
-        print(f"[GEO ERROR] {ip}: {e}")
-        return None, None, None, None, None, None
+__all__ = ["lookup_geo"]
